@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Editor Sencillo</title>
+    <link rel="stylesheet" href="./public/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="file-info" id="file-info">
+         <!-- <span id="file-name" class="file-name">Sin título.txt</span>-->
+          <span id="dirty-dot" class="dirty-dot" title="Cambios sin guardar">•</span>
+        </div>
+        <div class="actions">
+          <button id="btn-new" type="button">+</button>
+          <button id="btn-open" type="button" aria-label="Abrir" title="Abrir">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
+              />
+            </svg>
+          </button>
+          <!--<button id="btn-save" type="button" class="primary">Guardar</button>
+          <button id="btn-save-as" type="button">Guardar como</button> -->
+        </div>
+      </header>
+
+      <main class="editor-wrap">
+
+		<div id="line-numbers">1</div>
+
+        <div class="code-layer">
+
+            <pre id="highlighting" class="highlighting" aria-hidden="true"></pre>
+
+            
+            <textarea
+              id="editor"
+              class="editor"
+              spellcheck="false"
+              placeholder="Escribe aquí..."
+              autofocus
+              contenteditable="true">
+            </textarea>
+        
+        </div>
+      
+      </main>
+
+      <footer class="statusbar">
+        <span id="status-message" class="status-message">Listo</span>
+        <div class="metrics">
+          <span id="cursor-pos">Ln 1, Col 1</span>
+          <span id="doc-stats">1 línea · 0 car.</span>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
